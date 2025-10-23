@@ -1,0 +1,86 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FreeWiki</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 flex">
+
+    <!-- Sidebar -->
+    <div class="w-64 bg-white shadow-md min-h-screen">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-indigo-600">FreeWiki</h1>
+        </div>
+        <nav class="mt-6">
+            <a href="#" class="flex items-center p-3 text-gray-700 hover:bg-indigo-100 rounded-md">
+                <i data-feather="home" class="h-5 w-5 mr-3"></i> Home
+            </a>
+            <a href="#" class="flex items-center p-3 text-gray-700 hover:bg-indigo-100 rounded-md">
+                <i data-feather="user" class="h-5 w-5 mr-3"></i> Perfil
+            </a>
+            <a href="#" class="flex items-center p-3 text-gray-700 hover:bg-indigo-100 rounded-md">
+                <i data-feather="settings" class="h-5 w-5 mr-3"></i> Configurações
+            </a>
+            <a href="logout.php" class="flex items-center p-3 text-gray-700 hover:bg-red-100 rounded-md">
+                <i data-feather="log-out" class="h-5 w-5 mr-3"></i> Sair
+            </a>
+        </nav>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="flex-1 p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-semibold text-gray-800">Dashboard</h2>
+            <span class="text-gray-600">Bem-vindo, <?php echo htmlspecialchars($user_email); ?></span>
+        </div>
+
+        <!-- Cards de Estatísticas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-medium text-gray-700">Usuários</h3>
+                <p class="mt-2 text-2xl font-bold text-indigo-600">120</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-medium text-gray-700">Artigos</h3>
+                <p class="mt-2 text-2xl font-bold text-indigo-600">85</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-medium text-gray-700">Comentários</h3>
+                <p class="mt-2 text-2xl font-bold text-indigo-600">240</p>
+            </div>
+        </div>
+
+        <!-- Área de Conteúdo -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Últimas atividades</h3>
+            <ul class="space-y-2">
+                <li class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                    <span>Usuário João publicou um artigo.</span>
+                    <span class="text-sm text-gray-500">2h atrás</span>
+                </li>
+                <li class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                    <span>Usuário Maria comentou em um artigo.</span>
+                    <span class="text-sm text-gray-500">4h atrás</span>
+                </li>
+                <li class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                    <span>Novo usuário cadastrado: Pedro.</span>
+                    <span class="text-sm text-gray-500">6h atrás</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
